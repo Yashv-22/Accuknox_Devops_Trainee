@@ -1,0 +1,28 @@
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+metadata:
+  name: wisecow-zero-trust
+spec:
+  severity: 1
+  message: "Zero-trust policy for wisecow - deny everything except explicit rules"
+  selector:
+    matchLabels:
+      app: wisecow
+  file:
+    matchPaths:
+      - path: /app/wisecow.sh
+        type: Path
+        action: Allow
+  process:
+    matchPaths:
+      - path: /bin/bash
+        action: Allow
+      - path: /usr/games/fortune
+        action: Allow
+      - path: /usr/games/cowsay
+        action: Allow
+  network:
+    matchProtocols:
+      - protocol: tcp
+        port: 4499
+        action: Allow
